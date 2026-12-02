@@ -1,0 +1,218 @@
+/* 
+section h2:nth-of-type(even){
+    color: #008491; 
+}
+/* LOGICA ERRATA= per ogni sezione seleziona gli h2 pari interni alla sezione:nessuno perché ogni sezione ha 1 h2w  */
+/* 
+section h2:nth-of-type(odd){ 
+    color: orange;
+}
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Isometra&display=swap");
+
+.isometra-regular {
+  font-family: "Isometra", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* border box fa in modo che anche margin e padding siano considerati nella height e width: cosi non si rischia di impostare le dimensioni di un oggetto per poi trovarselo più grande perché heightActual= padding + margin + height; se invece ad una border box di paddin 10 imposto height=20 allora heightActual = (height-padding) + padding = 20 */
+}
+
+.Avatar {
+  border-radius: 50%;
+  border: 4px solid orange;
+  float: left;
+  margin: 0 24px 12px 0;
+  width: 180px;
+  height: 180px;
+}
+
+#competenze {
+  clear: both;
+}
+
+#chi-sono p {
+  line-height: normal;
+}
+
+#chi-sono p:first-of-type::first-letter {
+  font-size: 3rem;
+  font-weight: bold;
+  float: left;
+  margin-right: 6px;
+  color: orangered;
+}
+
+.project:first-of-type h3::after { /*FIRST-OF-TYPE seleziona il primo tipo di tag corrisponte alla classe: in questo caso il primo div con classe*/
+  content: "NEW";
+  display: inline-block;
+  padding: 2px 8px;
+  margin-left: 12px;
+  background-color: #ffffff;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+html body {
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  max-width: 920px;
+  margin: 0px auto;
+  padding: 40px 20px;
+}
+
+main section {
+  padding: 32px;
+  margin-bottom: 24px;
+  border: 1px solid black;
+  border-radius: 12px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+main section:nth-of-type(even) h2::before {
+  content: "- ";
+  color: #008491;
+}
+
+body section:nth-of-type(even) {
+  h2 {
+    color: #008491;
+    /* LOGICA= seleziona le sezioni pari all'interno di body e là dentro esegui h2{color:blu}  */
+  }
+
+  h2::before {
+    content: "- ";
+    font-size: 1.5em;
+    color: #008491;
+  }
+}
+
+body section:nth-of-type(odd) {
+  h2 {
+    color: orange;
+  }
+  h2::before {
+    content: "- ";
+    font-size: 1.5em;
+    color: orange;
+  }
+}
+
+#site-header {
+  display: inline-block;
+  padding: 0;
+  height: 100px;
+  border-bottom: 4px solid orange;
+}
+
+#site-header h1 {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+#site-header nav {
+  display: inline-block;
+  padding: 8px 16px;
+  margin: 0px 4px;
+  border-radius: 4px;
+}
+
+.container {
+  position: relative;
+  text-align: center;
+  color: rgb(6, 6, 6);
+  box-sizing: border-box;
+  padding: 60px 20px 40px;
+}
+#img {
+  height: 600px;
+}
+
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sottotitolo {
+  color: orangered;
+  text-decoration-color: red;
+}
+
+#t1 {
+  border: 1px solid #000;
+}
+
+#t1 tr {
+  text-align: center;
+}
+
+a {
+  color: orangered;
+}
+
+a:hover {
+  color: orange;
+}
+
+#submit {
+  background-color: orange;
+  color: rgb(228, 225, 219);
+}
+
+#submit:hover {
+  background-color: red;
+}
+
+fieldset {
+  color: navy;
+}
+
+input:focus {
+  background-color: lightsteelblue;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+#messaggio:focus {
+  background-color: lightgreen;
+}
+
+section:nth-of-type(odd) {
+  background-color: #008491;
+}
+
+section:nth-of-type(even) {
+  background-color: orange;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #999999;
+  font-style: italic;
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+}
+
+footer {
+  background-color: orange;
+  color: aliceblue;
+  margin-right: 80%;
+  font-family: "Isometra";
+}
